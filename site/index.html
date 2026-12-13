@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Інтерактивний каталог країн і планувальник бюджету подорожей.">
+  <title>Мандрівний бюджет — країни та подорожі</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-mark">✦</span> Мандрівний бюджет</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false">☰</button>
+  <nav id="mainNav">
+    <a href="#countries">Країни</a><a href="#planner">Планувальник</a><a href="#expenses">Витрати</a><a href="#about">Про проєкт</a>
+  </nav>
+</header>
+<main id="home">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">ПЛАНУЙТЕ РОЗУМНО · ПОДОРОЖУЙТЕ БІЛЬШЕ</p>
+      <h1>Відкрийте країну.<br><em>Сплануйте бюджет.</em></h1>
+      <p class="hero-text">Зручний навчальний вебпроєкт для перегляду країн, оцінювання витрат і створення простого плану подорожі.</p>
+      <a class="button button-light" href="#countries">Переглянути країни <span>→</span></a>
+    </div>
+    <div class="hero-art" aria-label="Ілюстрація подорожі" role="img">
+      <div class="sun"></div><div class="orb orb-one"></div><div class="orb orb-two"></div>
+      <div class="land land-back"></div><div class="land land-front"></div>
+      <div class="route-line"></div><div class="pin">✦</div>
+      <div class="hero-note"><strong>Твоя наступна</strong><br>подорож починається тут</div>
+    </div>
+  </section>
+
+  <section class="section" id="countries">
+    <div class="section-heading">
+      <div><p class="eyebrow">КАТАЛОГ НАПРЯМКІВ</p><h2>Країни для натхнення</h2></div>
+      <p class="muted">Оберіть напрямок і перегляньте орієнтовні витрати.</p>
+    </div>
+    <div class="toolbar">
+      <label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Знайти країну..." aria-label="Пошук країни"></label>
+      <select id="regionFilter" aria-label="Фільтр за регіоном">
+        <option value="all">Усі регіони</option>
+        <option>Європа</option><option>Азія</option><option>Північна Америка</option>
+      </select>
+    </div>
+    <div class="country-grid" id="countryGrid"></div>
+  </section>
+
+  <section class="planner-section" id="planner">
+    <div class="section planner-layout">
+      <div>
+        <p class="eyebrow">ОСОБИСТИЙ ПЛАН</p>
+        <h2>Порахуйте бюджет подорожі</h2>
+        <p class="muted">Введіть кількість днів і витрати на одну добу. Розрахунок виконується у браузері.</p>
+        <div class="planner-card">
+          <label>Країна<select id="planCountry"></select></label>
+          <div class="form-row">
+            <label>Кількість днів<input type="number" id="days" min="1" max="90" value="7"></label>
+            <label>Бюджет на день, €<input type="number" id="daily" min="0" step="10" value="75"></label>
+          </div>
+          <label>Додаткові витрати, €<input type="number" id="extra" min="0" step="10" value="150"></label>
+          <button class="button button-dark" id="calculateBtn">Розрахувати бюджет</button>
+          <div class="result" id="budgetResult" aria-live="polite">Орієнтовний бюджет: <strong>675 €</strong></div>
+          <button class="text-button" id="savePlan">Зберегти план у цьому браузері ↗</button>
+          <button class="text-button" id="deletePlan">Видалити збережений план</button>
+          <p class="save-status" id="saveStatus" aria-live="polite"></p>
+        </div>
+      </div>
+      <aside class="planner-aside">
+        <div class="aside-icon">◎</div><h3>Простий контроль витрат</h3>
+        <p>Плануйте основні витрати заздалегідь. Значення на сайті демонстраційні та не є актуальними туристичними цінами.</p>
+        <div class="mini-stat"><span>Валюта розрахунку</span><strong>EUR (€)</strong></div>
+        <div class="mini-stat"><span>Збереження</span><strong>Local storage</strong></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="expenses">
+    <h2>Мої витрати</h2>
+    <form id="expenseForm" class="planner-card" novalidate>
+      <label>Назва витрати<input id="expTitle" type="text"></label>
+      <label>Сума, €<input id="expAmount" type="number" min="0" step="0.01"></label>
+      <div class="form-row">
+        <label>Категорія<select id="expCategory"><option>Проживання</option><option>Харчування</option><option>Транспорт</option><option>Розваги</option></select></label>
+        <label>Дата<input id="expDate" type="date"></label>
+      </div>
+      <button class="button button-dark" type="submit">Додати витрату</button>
+      <p id="expError" class="error" aria-live="polite"></p>
+      <ul id="expList"></ul>
+      <p>Разом: <strong><span id="expTotal">0</span> €</strong></p>
+    </form>
+    <div class="slider"><button id="prevTip" aria-label="Попередня порада">←</button><p id="tipText"></p><button id="nextTip" aria-label="Наступна порада">→</button></div>
+  </section>
+  <dialog id="infoModal"><h3 id="modalTitle"></h3><p id="modalText"></p><form method="dialog"><button class="button button-dark">Закрити</button></form></dialog>
+
+  <section class="section about" id="about">
+    <p class="eyebrow">НАВЧАЛЬНИЙ ПРОЄКТ</p><h2>Подорожі починаються з плану</h2>
+    <p class="about-text">«Мандрівний бюджет» поєднує каталог країн та інструмент попереднього розрахунку витрат. Проєкт демонструє роботу HTML5, CSS3 і JavaScript, а структура бази даних передбачає зберігання країн, подорожей, користувачів і витрат.</p>
+  </section>
+</main>
+<footer><span>© 2026 · Мандрівний бюджет</span><span>Навчальний вебпроєкт · ІПЗ-42Д</span></footer>
+<script src="app.js"></script>
+</body></html>
